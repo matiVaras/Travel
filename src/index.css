@@ -1,0 +1,285 @@
+/* Eliminamos las directivas de Tailwind y usamos CSS puro */
+* {
+  padding: 0;
+  margin: 0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden; /* Esto es lo más importante: oculta el scroll horizontal */
+
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Estilos para el contenedor principal del mapa y la barra lateral */
+.mapa-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Estilos para el contenedor del mapa */
+.map-view-container {
+  height: 100%;
+  width: 75%;
+}
+
+/* Estilos para la barra lateral */
+.sidebar {
+  height: 100%;
+  width: 25%;
+  padding: 1rem;
+  border-left: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  overflow-y: auto;
+}
+
+/* Estilos para los elementos de la barra lateral */
+.mb-4 {
+  margin: .5rem;
+}
+
+ul {
+  padding: .5rem;
+  list-style: circle;
+}
+
+.text-xl {
+  font-size: 1.3rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  padding: .3rem;
+}
+
+.text-gray-500 {
+  color: black;
+}
+
+.text-gray-600 {
+  color: #4b5563;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.text-gray-400 {
+  color: #9ca3af;
+}
+
+/* También incluimos los estilos de los componentes internos */
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.gap-3 {
+  gap: 0.75rem;
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+.w-20 {
+  width: 5rem;
+}
+
+.h-12 {
+  height: 3rem;
+}
+
+.object-cover {
+  object-fit: cover;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.space-y-2> :not([hidden])~ :not([hidden]) {
+  margin-top: 0.5rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.bg-gray-50 {
+  background-color: #f9fafb;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.border {
+  border-width: 1px;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.bg-gray-800 {
+  background-color: #1f2937;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+/* ... [Otros estilos] ... */
+
+/* Estilos para el contenedor principal del mapa y la barra lateral */
+.mapa-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Estilos para el contenedor del mapa */
+.map-view-container {
+  height: 100%;
+  flex-grow: 1;
+  /* Ocupa todo el espacio restante */
+}
+
+/* Estilos para la barra lateral redimensionable */
+.resizable-sidebar {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-width: 30%;
+  /* Ancho mínimo */
+  max-width: 50%;
+  /* Ancho máximo */
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+/* Estilos para el manejador de redimensión */
+.resizer {
+  width: 5px;
+  height: 100%;
+  cursor: ew-resize;
+  /* Cursor de doble flecha para indicar redimensionamiento */
+  background-color: transparent;
+  position: absolute;
+  top: 0;
+  left: -2px;
+  z-index: 10;
+}
+
+/* Estilos para la barra lateral (el contenido interno) */
+.sidebar {
+  width: 100%;
+  padding: 1rem;
+  overflow-y: auto;
+  border-width: 3px;
+  border-color: lightblue;
+}
+
+/* Target the div inside the custom-circle-icon class */
+/* .custom-circle-icon div {
+  border: 2px solid white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: black;
+}
+
+.custom-circle-icon div:hover {
+  background-color: lightblue;
+  transition: background-color 0.1s ease;
+} */
+
+.custom-city-icon {
+  /* Asegura que el contenedor del ícono se ajuste al tamaño de su contenido */
+  width: auto;
+  height: auto;
+  /* El display: flex ayuda a centrar y ajustar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0; /* Elimina cualquier padding por defecto */
+  margin: 0;  /* Elimina cualquier margen por defecto */
+}
+
+.custom-city-icon div {
+  /* Estilo para el texto dentro del div */
+  color: black; 
+  font-size: 16px; 
+  font-weight: 700; 
+  /* Los siguientes son los cambios para ajustar el fondo */
+  display: inline-block; /* Hace que el div se ajuste al tamaño del contenido */
+  padding: 2px 5px; /* Agrega un pequeño espacio interno para que el texto no se pegue al borde */
+  /* background-color: red; */
+  width: auto;
+  height: auto;  
+  text-shadow: 
+    -1px -1px 0 white,
+    1px -1px 0 white,
+    -1px 1px 0 white,
+    1px 1px 0 white;
+    transition: color 0.1s ease-in-out;
+}
+
+.custom-city-icon div:hover {
+  color: lightblue;
+}
+
